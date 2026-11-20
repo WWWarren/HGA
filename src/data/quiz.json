@@ -1,0 +1,68 @@
+[
+    {
+        "question": "Where did Liverpool finish in the 2025/2026 premier league season?", 
+        "answer": "5", 
+        "group": "Sport & Gaming", 
+        "type": "dropdown", 
+        "options": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
+    },
+    {
+        "question": "The Seattle Seahawks defeated the New England Patroits in the 2026 Superbowl. What was the score?", 
+        "answer": "29-13", 
+        "group": "Sport & Gaming",
+        "type": "text"
+    },
+    {
+        "question": "Who won the Football World Cup in 2026?", 
+        "answer": "Spain", 
+        "group": "Sport & Gaming",
+        "type": "text"
+    },
+    {
+        "question": "Which sport debuted on Netflix this year with the winner receiving a cash prize of £501,000?", 
+        "answer": "Darts", 
+        "group": "Sport & Gaming",
+        "type": "text"
+    },
+    {
+        "question": "In 2026 GTA6 became the biggest gaming & entertainment launch of all time. According to the BBC what was the day one sales figure?", 
+        "answer": "2300000000", 
+        "group": "Sport & Gaming",
+        "type": "slider",
+        "options": {
+            "range": "1000000000-5000000000",
+            "increments": "10000000"
+        }
+    },
+    {
+        "question": "Rory McIlroy won the 2026 Masters in Golf. Which city is it hosted?", 
+        "answer": "Augusta", 
+        "group": "Sport & Gaming", 
+        "type": "text"
+    },
+    {
+        "question": "What Country's team won the League of Legends World Championship in 2026?", 
+        "answer": "China", 
+        "group": "Sport & Gaming", 
+        "type": "text"
+    },
+    {
+        "question": "How many gold medals did Team GB win at the 2026 Winter Olympics?",
+        "answer": "3",
+        "group": "Sport & Gaming",
+        "type": "dropdown",
+        "options": ["0", "1", "2", "3", "4", "5", "6", "7", "8"]
+    },
+    {
+        "question": "Formula One crowned it's youngest ever champion in 2026, in years how old were they?", 
+        "answer": "20",
+        "group": "Sport & Gaming",
+        "type": "text"
+    },
+    {
+        "question": "Taylor Swift got married to which professional sports player in 2026?", 
+        "answer": "Travis Kelce", 
+        "group": "Sport & Gaming",
+        "type": "text"
+    }
+]
