@@ -58,7 +58,7 @@ function Connections() {
     function renderSuccess() {
         return (
             <div>
-                <div className="mb-4 cursor-pointer" onClick={() => setShowAnswers(!showAnswers)}>Show Answers {showAnswers ? <FontAwesomeIcon icon="fa-solid fa-angle-down" /> : <FontAwesomeIcon icon="fa-solid fa-angle-up" />}</div>
+                <div className="mb-4 cursor-pointer p-2 border-green-500 border rounded-md inline-block" onClick={() => setShowAnswers(!showAnswers)}>Show Answers {showAnswers ? <FontAwesomeIcon icon="fa-solid fa-angle-down" /> : <FontAwesomeIcon icon="fa-solid fa-angle-up" />}</div>
                 <div className={`${showAnswers ? 'h-0 overflow-hidden opacity-0 invisible transition-all' : 'h-auto opacity-100 visible transition-all'}`}>
                     {
                         success.map((s, i) => {
@@ -85,8 +85,9 @@ function Connections() {
             <div className="w-full h-full fixed top-0 left-0 z-50 flex items-center justify-center bg-gray-900/90 transition">
                 <div className="position-absolute top-0 left-0 bg-olive-200 text-slate-900 flex flex-col items-center justify-center gap-4 p-4 rounded animate-fade-down animate-once animate-duration-1000 animate-ease-in-out">
                     <h3 className="text-2xl font-bold">Congratulations!</h3>
-                    <p>You have found all the connections!</p>
+                    <p>You have found all the connections.</p>
                     <p>Provide a photo from the following location to redeem your ticket - <span className="font-bold">51.5136962,-0.1275142</span></p>
+                    <div className="cursor-pointer p-2 border-green-500 border rounded-md inline-block">Return Home</div>
                 </div> 
             </div>
         )
@@ -140,7 +141,7 @@ function Connections() {
                             <div 
                                 key={i} 
                                 onClick={(e) => setConnection(v, e)}
-                                className={`block px-1 h-20 border rounded cursor-pointer bg-olive-200 text-slate-900 font-semibold hover:bg-gray-100 hover:shadow-md transition flex items-center justify-center ${isActive.length > 0 ? 'bg-amber-400!' : ''} ${isSuccess.length > 0 ? 'hidden' : ''}${isWrong.length > 0 ? 'bg-red-400' : ''}`}
+                                className={`block px-1 h-20 border rounded-md cursor-pointer bg-olive-200 text-slate-900 font-semibold hover:bg-gray-100 hover:shadow-md transition flex items-center justify-center ${isActive.length > 0 ? 'bg-amber-400!' : ''} ${isSuccess.length > 0 ? 'hidden' : ''}${isWrong.length > 0 ? 'bg-red-400' : ''}`}
                             >
                                 {v}
                             </div>
