@@ -26,12 +26,12 @@
     },
     {
         "question": "In 2026 GTA6 became the biggest gaming & entertainment launch of all time. According to the BBC what was the day one sales figure?", 
-        "answer": "2300000000", 
+        "answer": "2.3", 
         "group": "Sport & Gaming",
         "type": "slider",
         "options": {
-            "range": "1000000000-5000000000",
-            "increments": "10000000"
+            "range": "1-5",
+            "increments": "0.1"
         }
     },
     {
@@ -63,6 +63,136 @@
         "question": "Taylor Swift got married to which professional sports player in 2026?", 
         "answer": "Travis Kelce", 
         "group": "Sport & Gaming",
+        "type": "text"
+    },
+    {
+        "question": "In The Oydssey how long did Odysseus spend on the island Ogygia with Calypso?", 
+        "answer": "7 Years", 
+        "group": "TV & Film",
+        "type": "text"
+    },
+    {
+        "question": "In the Civilian UK Traitors who was part of the final up the Final Four?", 
+        "answer": "Rachel, Stephen, Jack, Faraaz", 
+        "group": "TV & Film",
+        "type": "text"
+    },
+    {
+        "question": "What streaming service premiered the new Harry Potter series?", 
+        "answer": "HBO", 
+        "group": "TV & Film",
+        "type": "text"
+    },
+    {
+        "question": "In Tempting Fortune how much of the £300,000 prize pool did the team spend?", 
+        "answer": "142", 
+        "group": "TV & Film",
+        "type": "slider",
+        "options": {
+            "range": "100-200",
+            "increments": "10"
+        }
+    },
+    {
+        "question": "Who was announced as the new James Bond?", 
+        "answer": "Robert Pattinson", 
+        "group": "TV & Film",
+        "type": "text"
+    },
+    {
+        "question": "Who won this year's The Apprentice UK?", 
+        "answer": "Karishma", 
+        "group": "TV & Film",
+        "type": "text"
+    },
+    {
+        "question": "Sinners made history at the Oscars with the most nominations ever for one film. How many nominations were there?", 
+        "answer": "16", 
+        "group": "TV & Film",
+        "type": "dropdown",
+        "options": ["10", "11", "12", "13", "14", "15", "16", "17", "18"]
+    },
+    {
+        "question": "Which country won the 2026 Eurovision Song Contest?", 
+        "answer": "Bulgaria", 
+        "group": "TV & Film",
+        "type": "text"
+    },
+    {
+        "question": "Name the four main characters from the hit show Nobody Wants This", 
+        "answer": "Noah, Joanne, Morgan, Sasha", 
+        "group": "TV & Film",
+        "type": "text"
+    },
+    {
+        "question": "Which Weekly US Comedy show debuted for the first time in the UK in 2026?", 
+        "answer": "SNL", 
+        "group": "TV & Film",
+        "type": "text"
+    },
+    {
+        "question": "What files got released this year exposing a worldwide sex trafficking ring?", 
+        "answer": "Epstein Files", 
+        "group": "News & Events",
+        "type": "text"
+    },
+    {
+        "question": "Which two countries launched an attack on Iran in February 2026?", 
+        "answer": "USA, Israel", 
+        "group": "News & Events",
+        "type": "text"
+    },
+    {
+        "question": "Sarah Mullally became the first woman to hold this post in March 2026, a post that was created in 597AD?", 
+        "answer": "Archbishop of Canterbury", 
+        "group": "News & Events",
+        "type": "text"
+    },
+    {
+        "question": "What was the name of the Mission that flew astronauts to the Moon for the first time since 1972?", 
+        "answer": "Artemis 2", 
+        "group": "News & Events",
+        "type": "text"
+    },
+    {
+        "question": "in May 2026 a horse trained by a woman won which famous race for the first time ever?", 
+        "answer": "Artemis 2", 
+        "group": "News & Events",
+        "type": "dropdown",
+        "options": ["Kentucky", "Ascot", "Epsom", "Melbourne", "Dubai"]
+    },
+    {
+        "question": "Elon Musk became the world's first trillionaire in June 2026 due to SpaceX's IPO. How much was SpaceX valued at?", 
+        "answer": "1.7", 
+        "group": "News & Events",
+        "type": "slider",
+        "options": {
+            "range": "1-2",
+            "increments": "10"
+        }
+    },
+    {
+        "question": "Where did Taylor Swift and Travis Kelce get married in 2026?", 
+        "answer": "Madison Square Garden", 
+        "group": "News & Events",
+        "type": "text"
+    },
+    {
+        "question": "What Phenomenon happened in August 2026 in Greenland, Iceland, Portugal and Spain?", 
+        "answer": "Total Solar Eclipse", 
+        "group": "News & Events",
+        "type": "text"
+    },
+    {
+        "question": "Which US State contains the winning team from 2026's Baseball World Series, their first win in the history of the sport?", 
+        "answer": "Wisconsin", 
+        "group": "News & Events",
+        "type": "text"
+    },
+    {
+        "question": "We purchased our first ever home together! How much was it?", 
+        "answer": "440,000", 
+        "group": "News & Events",
         "type": "text"
     }
 ]
