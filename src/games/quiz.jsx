@@ -7,21 +7,26 @@ import data from '../data/quiz.json';
 function Quiz() {
     const [question, setQuestion] = useState(0);
     const [answerCheck, setAnswer] = useState('');
+    const [sliderValue, setSliderValue] = useState(null);
     const [success, setSuccess] = useState(false);
 
     function checkAnswer(formData) {
         // Get answer
         const getAnswer = formData.get('answer');
-
         // Get question
         const getQuestion = data.filter((d, i) => question === i);
 
-        if (getQuestion[0].answer === getAnswer) {
+        if (getQuestion[0].answer.toLowerCase() == getAnswer.toLowerCase()) {
             setQuestion(question + 1);
             setAnswer('');
+            setSliderValue(null);
         } else {
             setAnswer('wrong');
         };
+    }
+
+    function displaySliderValue(e) {
+        console.log(e.target.value);
     }
 
     function renderVictory() {
@@ -37,7 +42,6 @@ function Quiz() {
         )
     }
     
-    console.log();
     return (
         <div className="max-w-5xl mx-auto text-center">
             <h2 className="text-2xl font-bold mb-2 mt-4">2026 Quiz</h2>
@@ -45,7 +49,7 @@ function Quiz() {
             <hr />
             <div className="mt-4">
                 <form action={checkAnswer}>
-                    <p className="text-sm mb-4">{data[question].group}</p>
+                    <p className="text-sm mb-4">Topic: <strong>{data[question].group}</strong></p>
                     <p className="text-xl">{data[question].question}</p>
                     <>
                         {
@@ -68,10 +72,13 @@ function Quiz() {
                     <>
                         {
                             data[question].type === 'slider' &&
-                            <div className="relative mb-8">
-                                <RangeSlider className="mt-4" name="answer" min={data[question].options.rangeMin} max={data[question].options.rangeMax} step={data[question].options.increments} />
-                                <span class="text-sm text-body absolute start-0 -bottom-6">Min ($100)</span>
-                                <span class="text-sm text-body absolute end-0 -bottom-6">Max ($1500)</span>
+                            <div className="relative">
+                                <RangeSlider className="mt-4" sizing="md" name="answer" min={data[question].options.rangeMin} max={data[question].options.rangeMax} step={data[question].options.increments} onInput={(e) => setSliderValue(e.target.value)} />
+                                <div className="flex justify-between items-center mt-2">
+                                    <span className="text-sm text-body">{data[question].options.rangeMin}</span>
+                                    <span className="text-sm text-body">{sliderValue}</span>
+                                    <span className="text-sm text-body">{data[question].options.rangeMax}</span>
+                                </div>
                             </div>
                         }
                     </>
@@ -81,8 +88,14 @@ function Quiz() {
                             <div className="my-4 text-red-400 text-xl">Wrong Answer. Try Again.</div>
                         }
                     </>
-                    <input type="submit" className="rounded block p-2 mt-4 bg-olive-200 text-slate-900 mx-auto cursor-pointer" value="Submit Answer" />
+                    <input type="submit" className="rounded block p-2 my-4 bg-olive-200 text-slate-900 mx-auto cursor-pointer" value="Submit Answer" />
                 </form>
+                <div>
+                    <div>Correct Answers</div>
+                    <div>
+                        <span className="text-green-500">{question}</span> of 30
+                    </div>
+                </div>
             </div>
             <>
                 {
