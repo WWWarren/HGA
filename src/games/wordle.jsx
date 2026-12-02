@@ -83,7 +83,6 @@ function Wordle() {
         }
     }, [guess])
 
-    console.log(list);
     return (
         <div className="max-w-5xl mx-auto text-center">
             <h2 className="text-2xl font-bold mb-2 mt-4">Wordle</h2>

@@ -1,16 +1,27 @@
 [
     {
-        "question": "Where did Liverpool finish in the 2025/2026 premier league season?", 
-        "answer": "5", 
-        "group": "Sport & Gaming", 
-        "type": "dropdown", 
-        "options": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
+        "question": "In 2026 GTA6 became the biggest gaming & entertainment launch of all time. According to the BBC what was the day one sales figure?", 
+        "answer": "2.3", 
+        "group": "Sport & Gaming",
+        "type": "slider",
+        "options": {
+            "rangeMin": "1",
+            "rangeMax": "5",
+            "increments": "0.1"
+        }
     },
     {
         "question": "The Seattle Seahawks defeated the New England Patroits in the 2026 Superbowl. What was the score?", 
         "answer": "29-13", 
         "group": "Sport & Gaming",
         "type": "text"
+    },
+    {
+        "question": "Where did Liverpool finish in the 2025/2026 premier league season?", 
+        "answer": "5", 
+        "group": "Sport & Gaming", 
+        "type": "dropdown", 
+        "options": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
     },
     {
         "question": "Who won the Football World Cup in 2026?", 
@@ -23,16 +34,6 @@
         "answer": "Darts", 
         "group": "Sport & Gaming",
         "type": "text"
-    },
-    {
-        "question": "In 2026 GTA6 became the biggest gaming & entertainment launch of all time. According to the BBC what was the day one sales figure?", 
-        "answer": "2.3", 
-        "group": "Sport & Gaming",
-        "type": "slider",
-        "options": {
-            "range": "1-5",
-            "increments": "0.1"
-        }
     },
     {
         "question": "Rory McIlroy won the 2026 Masters in Golf. Which city is it hosted?", 
@@ -168,7 +169,7 @@
         "type": "slider",
         "options": {
             "range": "1-2",
-            "increments": "10"
+            "increments": "0.1"
         }
     },
     {
