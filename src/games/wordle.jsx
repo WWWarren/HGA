@@ -70,7 +70,7 @@ function Wordle() {
                     <h3 className="text-2xl font-bold">Congratulations!</h3>
                     <p>You have guessed the correct phrase - <span className="font-bold">{data[0].values}</span></p>
                     <p>Provide a photo from the following location to redeem your ticket - <span className="font-bold">51.4200099,-0.8926331</span></p>
-                    <div className="cursor-pointer p-2 border-green-500 border rounded-md inline-block">Return Home</div>
+                    <Link to="/" className="cursor-pointer p-2 border-green-500 border rounded-md inline-block">Return Home</Link>
                 </div> 
             </div>
         )

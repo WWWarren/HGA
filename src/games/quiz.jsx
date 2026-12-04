@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Select, TextInput, RangeSlider } from "flowbite-react";
+import { Link } from "react-router";
 
 import data from '../data/quiz.json';
 
@@ -25,22 +26,24 @@ function Quiz() {
         };
     }
 
-    function displaySliderValue(e) {
-        console.log(e.target.value);
-    }
-
     function renderVictory() {
         return (
             <div className="w-full h-full fixed top-0 left-0 z-50 flex items-center justify-center bg-gray-900/90 transition">
                 <div className="position-absolute top-0 left-0 bg-olive-200 text-slate-900 flex flex-col items-center justify-center gap-4 p-4 rounded animate-fade-down animate-once animate-duration-1000 animate-ease-in-out">
                     <h3 className="text-2xl font-bold">Congratulations!</h3>
-                    <p>You have guessed the correct phrase - <span className="font-bold">{data[0].values}</span></p>
+                    <p>You have completed the quiz</p>
                     <p>Provide a photo from the following location to redeem your ticket - <span className="font-bold">51.4200099,-0.8926331</span></p>
-                    <div className="cursor-pointer p-2 border-green-500 border rounded-md inline-block">Return Home</div>
+                    <Link to="/" className="cursor-pointer p-2 border-green-500 border rounded-md inline-block">Return Home</Link>
                 </div> 
             </div>
         )
     }
+    
+    useEffect(() => {
+        if (question === 1) {
+            setSuccess(true);
+        }
+    }, [question])
     
     return (
         <div className="max-w-5xl mx-auto text-center">
@@ -61,6 +64,7 @@ function Quiz() {
                         {
                             data[question].type === 'dropdown' &&  
                             <Select className="mt-4" name="answer">
+                                <option value=''>--- Select from list below ---</option>
                                 {
                                     data[question].options.map(o => (
                                         <option value={o} key={o}>{o}</option>

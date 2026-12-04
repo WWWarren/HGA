@@ -87,7 +87,7 @@ function Connections() {
                     <h3 className="text-2xl font-bold">Congratulations!</h3>
                     <p>You have found all the connections.</p>
                     <p>Provide a photo from the following location to redeem your ticket - <span className="font-bold">51.5136962,-0.1275142</span></p>
-                    <div className="cursor-pointer p-2 border-green-500 border rounded-md inline-block">Return Home</div>
+                    <Link to="/" className="cursor-pointer p-2 border-green-500 border rounded-md inline-block">Return Home</Link>
                 </div> 
             </div>
         )
