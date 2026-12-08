@@ -1,4 +1,5 @@
 import { useRef, useState, useEffect } from "react";
+import { Link } from "react-router";
 
 import data from '../data/wordle.json';
 
@@ -17,10 +18,17 @@ function Wordle() {
 
     function guessPhrase(e) {
         if (e.key.length === 1) {
-            setGuess(guess + e.key)
-        } else if (e.keyCode === 8) {
-            setGuess(guess.slice(0, -1))
-        };
+            const nextGuess = guess + e.key;
+            const removeSpaces = nextGuess.replace(/\s+/g, '');
+
+            if (removeSpaces.length === 17) {
+                checkGuess(removeSpaces);
+            } else {
+                setGuess(nextGuess);
+            }
+        } else if (e.key === 'Backspace') {
+            setGuess(guess.slice(0, -1));
+        }
     }
 
     function checkGuess(g) {
@@ -33,7 +41,7 @@ function Wordle() {
         const letterAnswer = answer.split('').sort().join('');
         let newGuess = g.split('').sort().join('');
 
-        newGuess = newGuess.split('').forEach((n) => {
+        newGuess.split('').forEach((n) => {
             letterAnswer.split('').some((a) => {
                 if (n === a) {
                     return arr = [...arr, 'mid']
@@ -54,7 +62,6 @@ function Wordle() {
         const correctOrder = arr.filter(x => x === "correct").length;
         const correctLetter = arr.filter(x => x === "mid").length;
 
-        console.log(correctOrder);
         if (correctOrder === 17) {
             SetSuccess(true);
         } else {
@@ -75,13 +82,6 @@ function Wordle() {
             </div>
         )
     }
-
-    useEffect(() => {
-        const removeSpaces = guess.replace(/\s+/g, '');
-        if (removeSpaces.length === 17) {
-            checkGuess(removeSpaces);
-        }
-    }, [guess])
 
     return (
         <div className="max-w-5xl mx-auto text-center">

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Select, TextInput, RangeSlider } from "flowbite-react";
 import { Link } from "react-router";
 
@@ -9,7 +9,6 @@ function Quiz() {
     const [question, setQuestion] = useState(0);
     const [answerCheck, setAnswer] = useState('');
     const [sliderValue, setSliderValue] = useState(null);
-    const [success, setSuccess] = useState(false);
 
     function checkAnswer(formData) {
         // Get answer
@@ -38,12 +37,6 @@ function Quiz() {
             </div>
         )
     }
-    
-    useEffect(() => {
-        if (question === 1) {
-            setSuccess(true);
-        }
-    }, [question])
     
     return (
         <div className="max-w-5xl mx-auto text-center">
@@ -103,7 +96,7 @@ function Quiz() {
             </div>
             <>
                 {
-                    success && (
+                    question === 1 && (
                         renderVictory()
                     )
                 }

@@ -5,6 +5,7 @@ import App from './App.jsx';
 import Connections from './games/connections';
 import Wordle from './games/wordle';
 import Quiz from './games/quiz';
+import Geoguessr from './games/geoguessr';
 
 const root = document.getElementById("root");
 
@@ -15,6 +16,7 @@ ReactDOM.createRoot(root).render(
       <Route path="connections" element={<Connections />} />
       <Route path="wordle" element={<Wordle />} />
       <Route path="quiz" element={<Quiz />} />
+      <Route path="geoguessr" element={<Geoguessr />} />
     </Routes>
   </BrowserRouter>,
 );
