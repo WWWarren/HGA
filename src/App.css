@@ -6,3 +6,91 @@
 :root {
   interpolate-size: allow-keywords;
 }
+
+.selected {
+  background: #fff !important;
+  border: 2px solid #eee;
+}
+.complete {
+  background: #0e9f6e !important;
+  border: 2px solid #fff
+}
+
+.strands-grid .a {
+  background: oklch(87.9% 0.169 91.605)
+}
+.strands-grid .b {
+  background: oklch(70.7% 0.165 254.624)
+}
+.strands-grid .c {
+  background: oklch(78.9% 0.154 211.53)
+}
+.strands-grid .d {
+  background: oklch(26.6% 0.065 152.934)
+}
+.strands-grid .e {
+  background: oklch(69.6% 0.17 162.48)
+}
+.strands-grid .f {
+  background: oklch(83.3% 0.145 321.434)
+}
+.strands-grid .g {
+  background: oklch(79.2% 0.209 151.711)
+}
+.strands-grid .h {
+  background: #ECC0A1
+}
+.strands-grid .i {
+  background: oklch(67.3% 0.182 276.935)
+}
+.strands-grid .j {
+  background: oklch(87.9% 0.169 91.605)
+}
+.strands-grid .k {
+  background: #7F9A65
+}
+.strands-grid .l {
+  background: oklch(87.9% 0.169 91.605)
+}
+.strands-grid .m {
+  background: oklch(87.9% 0.169 91.605)
+}
+.strands-grid .n {
+  background: #000080
+}
+.strands-grid .o {
+  background: oklch(58% 0.031 107.3)
+}
+.strands-grid .p {
+  background: oklch(62.7% 0.265 303.9)
+}
+.strands-grid .q {
+  background: oklch(87.9% 0.169 91.605)
+}
+.strands-grid .r {
+  background: oklch(71.2% 0.194 13.428)
+}
+.strands-grid .s {
+  background: oklch(70.4% 0.04 256.788)
+}
+.strands-grid .t {
+  background: oklch(85.5% 0.138 181.071)
+}
+.strands-grid .u {
+  background: #8878C3
+}
+.strands-grid .v {
+  background: oklch(70.2% 0.183 293.541)
+}
+.strands-grid .w {
+  background: oklch(87.9% 0.169 91.605)
+}
+.strands-grid .x {
+  background: oklch(87.9% 0.169 91.605)
+}
+.strands-grid .y {
+  background: oklch(90.5% 0.182 98.111)
+}
+.strands-grid .z {
+  background: oklch(70.5% 0.015 286.067)
+}
