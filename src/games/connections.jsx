@@ -7,8 +7,8 @@ import { Link } from "react-router";
 import data from '../data/connections.json';
 
 function Connections() {
-    const [success, SetSuccess] = useState([]);
-    const [wrong, SetWrongGuess] = useState({});
+    const [success, setSuccess] = useState([]);
+    const [wrong, setWrongGuess] = useState({});
     const [guess, setGuess] = useState([]);
     const [values, setValues] = useState([]);
     const [showAnswers, setShowAnswers] = useState(false);
@@ -40,12 +40,38 @@ function Connections() {
         initConnections();
     }, []);
 
-    
+    useEffect(() => {
+        if (guess.length === 4) {
+            function checkGuesses() {
+                const check = data.filter(d => {
+                    const a = [...d.values].sort().toString();
+                    const b = [...guess].sort().toString();
+
+                    return a === b
+                });
+
+                // Set correct or wrong answers
+                if (check.length > 0) {
+                    setSuccess((currentSuccess) => [check[0], ...currentSuccess]);
+                    window.scroll(0, 0);
+                    setShowAnswers(true);
+                } else {
+                    setWrongGuess(() => ({status: true, guesses: guess}));
+                }
+
+                // Reset guesses
+                setGuess([]);
+            }
+
+            checkGuesses();
+        }
+    }, [guess]);
 
     function setConnection(connection) {
+        setShowAnswers(false);
         // Make sure no guesses over 4
         if (guess.length < 4) { 
-            SetWrongGuess({})
+            setWrongGuess({})
             setGuess([...guess, connection]) 
         };
 
@@ -58,15 +84,17 @@ function Connections() {
     function renderSuccess() {
         return (
             <div>
-                <div className="mb-4 cursor-pointer p-2 border-green-500 border rounded-md inline-block" onClick={() => setShowAnswers(!showAnswers)}>Show Answers {showAnswers ? <FontAwesomeIcon icon="fa-solid fa-angle-down" /> : <FontAwesomeIcon icon="fa-solid fa-angle-up" />}</div>
-                <div className={`${showAnswers ? 'h-0 overflow-hidden opacity-0 invisible transition-all' : 'h-auto opacity-100 visible transition-all'}`}>
+                <div className="mb-8 cursor-pointer p-2 border-green-500 border rounded-lg inline-block" onClick={() => setShowAnswers(!showAnswers)}>Show Answers {showAnswers ? <FontAwesomeIcon icon="fa-solid fa-angle-down" /> : <FontAwesomeIcon icon="fa-solid fa-angle-up" />}</div>
+                <div className={`${!showAnswers ? 'h-0 overflow-hidden opacity-0 invisible transition-all' : 'h-auto opacity-100 visible transition-all mb-8'}`}>
                     {
                         success.map((s, i) => {
                             const connections = s.values.map((v) => (
                                 <div key={v} className="">{v}</div>
                             ))
                             return (
-                                <div key={i} className="bg-green-500 text-slate-900 p-2 rounded-lg mb-4">
+                                <div key={`${i}-${success}`} className={`bg-green-500 text-slate-900 p-2 rounded-lg mb-4
+                                    ${i === 0 ? 'animate-fade animate-once animate-delay-[10ms]' : ''}
+                                `}>
                                     <div className="title w-full font-bold">{s.name}</div>
                                     <div className="flex flex-wrap items-center justify-center gap-4">
                                         {connections}
@@ -87,33 +115,11 @@ function Connections() {
                     <h3 className="text-2xl font-bold">Congratulations!</h3>
                     <p>You have found all the connections.</p>
                     <p>Provide a photo from the following location to redeem your ticket - <span className="font-bold">51.5136962,-0.1275142</span></p>
-                    <Link to="/" className="cursor-pointer p-2 border-green-500 border rounded-md inline-block">Return Home</Link>
+                    <Link to="/" className="cursor-pointer p-2 border-green-500 border rounded-lg inline-block">Return Home</Link>
                 </div> 
             </div>
         )
     }
-
-
-    useEffect(() => {
-        if (guess.length === 4) {
-            function checkGuesses() {
-                const check = data.filter(d => {
-                    const a = [...d.values].sort().toString();
-                    const b = [...guess].sort().toString();
-
-                    return a === b
-                });
-
-                // Set correct or wrong answers
-                check.length > 0 ? SetSuccess((currentSuccess) => [...currentSuccess, check[0]]) : SetWrongGuess(() => ({status: true, guesses: guess}));
-
-                // Reset guesses
-                setGuess([]);
-            }
-
-            checkGuesses();
-        }
-    }, [guess]);
 
     return (
         <div className="max-w-5xl mx-auto px-4 text-center">
@@ -128,7 +134,7 @@ function Connections() {
                 }
             </>
             <hr />
-            <div className="grid grid-cols-4 md:grid-cols-8 gap-3 my-8 py-4">
+            <div className="grid grid-cols-4 md:grid-cols-8 gap-3 my-8">
                 {
                     values.map((v, i) => {
                         // Check connection status
@@ -142,7 +148,7 @@ function Connections() {
                             <div 
                                 key={i} 
                                 onClick={(e) => setConnection(v, e)}
-                                className={`block px-1 h-20 border rounded-md cursor-pointer bg-olive-200 text-slate-900 font-semibold hover:bg-gray-100 hover:shadow-md transition flex items-center justify-center ${isActive.length > 0 ? 'bg-amber-400!' : ''} ${isSuccess.length > 0 ? 'hidden' : ''}${isWrong.length > 0 ? 'bg-red-400' : ''}`}
+                                className={`block px-1 h-20 border rounded-lg cursor-pointer bg-olive-200 text-slate-900 font-semibold hover:bg-gray-100 hover:shadow-md transition flex items-center justify-center ${isActive.length > 0 ? 'bg-amber-400!' : ''} ${isSuccess.length > 0 ? 'hidden' : ''}${isWrong.length > 0 ? 'bg-red-400' : ''}`}
                             >
                                 {v}
                             </div>

@@ -13,7 +13,7 @@ function Strands() {
     const [foundWords, setFoundWords] = useState([]);
     const [foundLetters, setFoundLetters] = useState([]);
     const [showAnswers, setShowAnswers] = useState(false);
-    const [values, setValues] = useState(['b', 'u', 'r', 'r', 'i', 't', 'o', 'r', 'o', 'a', 's', 't', 'p', 'i', 'z', 'z', 'a', 'f', 'r', 'i', 'e', 'd', 'c', 'h', 'i', 'c', 'k', 'e', 'n', 's', 't', 'e', 'a', 'k', 'c', 'u', 'r', 'r', 'y']);
+    const [values, setValues] = useState(['s', 't', 'e', 'a', 'f', 'r', 'i', 'k', 'r', 'o', 'e', 'b', 'c', 'a', 'd', 'u', 'u', 's', 'c', 'r', 't', 'r', 'h', 'r', 'r', 'p', 'i', 'i', 'y', 'i', 'c', 't', 'z', 'z', 'k', 'o', 'a', 'e', 'n']);
 
     library.add(fas);
 
