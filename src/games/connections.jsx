@@ -66,9 +66,9 @@ function Connections() {
                                 <div key={v} className="">{v}</div>
                             ))
                             return (
-                                <div key={i} className="bg-green-500 text-slate-900 p-4 rounded mb-4">
-                                    <h3 className="title w-full font-bold text-2xl">{s.name}</h3>
-                                    <div className="flex flex-wrap items-center justify-center gap-4 font-semibold">
+                                <div key={i} className="bg-green-500 text-slate-900 p-2 rounded-lg mb-4">
+                                    <div className="title w-full font-bold">{s.name}</div>
+                                    <div className="flex flex-wrap items-center justify-center gap-4">
                                         {connections}
                                     </div>
                                 </div>
@@ -117,8 +117,9 @@ function Connections() {
 
     return (
         <div className="max-w-5xl mx-auto px-4 text-center">
-            <h2 className="text-2xl font-bold mb-2 mt-4">Connections</h2>
-            <p className="mb-4">Select 4 items that you think are connected.</p>
+            <Link to="/" className="mt-2 inline-block absolute left-2 top-0"><FontAwesomeIcon icon="fa-solid fa-house-chimney-window" /></Link>
+            <h2 className="text-2xl font-bold mb-2 mt-8">Connections</h2>
+            <p className="mb-8">Select 4 items that you think are connected.</p>
             <>
                 {
                     success.length > 0 && (
@@ -127,7 +128,7 @@ function Connections() {
                 }
             </>
             <hr />
-            <div className="grid grid-cols-4 md:grid-cols-8 gap-3 mt-4 mb-4 py-4">
+            <div className="grid grid-cols-4 md:grid-cols-8 gap-3 my-8 py-4">
                 {
                     values.map((v, i) => {
                         // Check connection status

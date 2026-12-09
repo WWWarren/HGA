@@ -1,8 +1,35 @@
+import { useState } from 'react';
+import { TextInput } from "flowbite-react";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { library } from '@fortawesome/fontawesome-svg-core'
+import { fas } from '@fortawesome/free-solid-svg-icons'
 import { Link } from "react-router";
 
 import data from '../data/geoguessr.json';
 
 function Geoguessr() {
+    const [question, setQuestion] = useState(0);
+    const [answerCheck, setAnswer] = useState('');
+    const [answerValue, setAnswerValue] = useState('');
+
+    library.add(fas);
+
+    async function checkAnswer(e) {
+        e.preventDefault();
+
+        const formData = new FormData(e.currentTarget);
+        const getAnswer = formData.get('answer');
+        const getQuestion = data.filter((d, i) => question === i);
+
+        if (getQuestion[0].answer.toLowerCase() === getAnswer.toLowerCase()) {
+            setQuestion(question + 1);
+            setAnswer('');
+            setAnswerValue('');
+        } else {
+            setAnswer('wrong');
+        }
+    }
+
     function renderVictory() {
         return (
             <div className="w-full h-full fixed top-0 left-0 z-50 flex items-center justify-center bg-gray-900/90 transition">
@@ -18,13 +45,26 @@ function Geoguessr() {
     
     return (
         <div className="max-w-5xl mx-auto px-4 text-center">
-            <h2 className="text-2xl font-bold mb-2 mt-4">Geoguessr</h2>
-            <p className="mb-4">25 Locations from places we've visited, stayed at, lived in or briefly passed.</p>
+            <Link to="/" className="mt-2 inline-block absolute left-2 top-0"><FontAwesomeIcon icon="fa-solid fa-house-chimney-window" /></Link>
+            <h2 className="text-2xl font-bold mb-2 mt-8">Geoguessr</h2>
+            <p className="mb-8">25 Locations from places we've visited, stayed at, lived in or briefly passed.</p>
             <hr />
             <>
                 {
-                    data && (
+                    question === 25 ? (
                         renderVictory()
+                    ) : (
+                        <form onSubmit={checkAnswer}>
+                            <img src="https://placehold.co/600x400" alt={data[question].answer} className="text-sm my-8 w-full rounded-lg" />
+                            <TextInput className="mt-4" name="answer" value={answerValue} onChange={(e) => setAnswerValue(e.target.value)} />
+                            <>
+                                {
+                                    answerCheck === 'wrong' &&
+                                    <div className="my-4 text-red-400 text-xl">Wrong Answer. Try Again.</div>
+                                }
+                            </>
+                            <button type="submit" className="rounded-lg block p-2 my-8 bg-olive-200 text-slate-900 mx-auto cursor-pointer">Submit Answer</button>
+                        </form>
                     )
                 }
             </>

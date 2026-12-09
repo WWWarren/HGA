@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { Select, TextInput, RangeSlider } from "flowbite-react";
 import { Link } from "react-router";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { library } from '@fortawesome/fontawesome-svg-core'
+import { fas } from '@fortawesome/free-solid-svg-icons'
 
 import data from '../data/quiz.json';
 
@@ -9,17 +12,22 @@ function Quiz() {
     const [question, setQuestion] = useState(0);
     const [answerCheck, setAnswer] = useState('');
     const [sliderValue, setSliderValue] = useState(null);
+    const [textValue, setTextValue] = useState('');
 
-    function checkAnswer(formData) {
-        // Get answer
+    library.add(fas);
+
+    async function checkAnswer(e) {
+        e.preventDefault();
+
+        const formData = new FormData(e.currentTarget);
         const getAnswer = formData.get('answer');
-        // Get question
         const getQuestion = data.filter((d, i) => question === i);
 
         if (getQuestion[0].answer.toLowerCase() == getAnswer.toLowerCase()) {
             setQuestion(question + 1);
             setAnswer('');
             setSliderValue(null);
+            setTextValue('');
         } else {
             setAnswer('wrong');
         };
@@ -40,64 +48,66 @@ function Quiz() {
     
     return (
         <div className="max-w-5xl mx-auto px-4 text-center">
-            <h2 className="text-2xl font-bold mb-2 mt-4">2026 Quiz</h2>
-            <p className="mb-4">30 Questions, 3 Topics. All from 2026.</p>
+            <Link to="/" className="mt-2 inline-block absolute left-2 top-0"><FontAwesomeIcon icon="fa-solid fa-house-chimney-window" /></Link>
+            <h2 className="text-2xl font-bold mb-2 mt-8">2026 Quiz</h2>
+            <p className="mb-8">30 Questions, 3 Topics. All from 2026.</p>
             <hr />
-            <div className="mt-4">
-                <form action={checkAnswer}>
-                    <p className="text-sm mb-4">Topic: <strong>{data[question].group}</strong></p>
-                    <p className="text-xl">{data[question].question}</p>
-                    <>
-                        {
-                            data[question].type === 'text' &&
-                            <TextInput className="mt-4" name="answer" />
-                        }
-                    </>
-                    <>
-                        {
-                            data[question].type === 'dropdown' &&  
-                            <Select className="mt-4" name="answer">
-                                <option value=''>--- Select from list below ---</option>
-                                {
-                                    data[question].options.map(o => (
-                                        <option value={o} key={o}>{o}</option>
-                                    ))
-                                }
-                            </Select >
-                        }
-                    </>
-                    <>
-                        {
-                            data[question].type === 'slider' &&
-                            <div className="relative">
-                                <RangeSlider className="mt-4" sizing="md" name="answer" min={data[question].options.rangeMin} max={data[question].options.rangeMax} step={data[question].options.increments} onInput={(e) => setSliderValue(e.target.value)} />
-                                <div className="flex justify-between items-center mt-2">
-                                    <span className="text-sm text-body">{data[question].options.rangeMin}</span>
-                                    <span className="text-sm text-body">{sliderValue}</span>
-                                    <span className="text-sm text-body">{data[question].options.rangeMax}</span>
-                                </div>
-                            </div>
-                        }
-                    </>
-                    <>
-                        {
-                            answerCheck === 'wrong' &&
-                            <div className="my-4 text-red-400 text-xl">Wrong Answer. Try Again.</div>
-                        }
-                    </>
-                    <input type="submit" className="rounded block p-2 my-4 bg-olive-200 text-slate-900 mx-auto cursor-pointer" value="Submit Answer" />
-                </form>
-                <div>
-                    <div>Correct Answers</div>
-                    <div>
-                        <span className="text-green-500">{question}</span> of 30
-                    </div>
-                </div>
-            </div>
             <>
                 {
-                    question === 1 && (
+                    question === 30 ? (
                         renderVictory()
+                    ) : (
+                        <div className="mt-8">
+                            <form onSubmit={checkAnswer}>
+                                <p className="text-sm mb-8">Topic: <strong>{data[question].group}</strong></p>
+                                <p className="text-xl">{data[question].question}</p>
+                                <>
+                                    {
+                                        data[question].type === 'text' &&
+                                        <TextInput className="mt-4" name="answer" value={textValue} onChange={(e) => setTextValue(e.target.value)} />
+                                    }
+                                </>
+                                <>
+                                    {
+                                        data[question].type === 'dropdown' &&  
+                                        <Select className="mt-4" name="answer">
+                                            <option value=''>--- Select from list below ---</option>
+                                            {
+                                                data[question].options.map(o => (
+                                                    <option value={o} key={o}>{o}</option>
+                                                ))
+                                            }
+                                        </Select >
+                                    }
+                                </>
+                                <>
+                                    {
+                                        data[question].type === 'slider' &&
+                                        <div className="relative">
+                                            <RangeSlider className="mt-4" sizing="md" name="answer" min={data[question].options.rangeMin} max={data[question].options.rangeMax} step={data[question].options.increments} onInput={(e) => setSliderValue(e.target.value)} />
+                                            <div className="flex justify-between items-center mt-2">
+                                                <span className="text-sm text-body">{data[question].options.rangeMin}</span>
+                                                <span className="text-sm text-body">{sliderValue}</span>
+                                                <span className="text-sm text-body">{data[question].options.rangeMax}</span>
+                                            </div>
+                                        </div>
+                                    }
+                                </>
+                                <>
+                                    {
+                                        answerCheck === 'wrong' &&
+                                        <div className="my-8 text-red-400 text-xl">Wrong Answer. Try Again.</div>
+                                    }
+                                </>
+                                <button type="submit" className="rounded-lg block p-2 my-8 bg-olive-200 text-slate-900 mx-auto cursor-pointer">Submit Answer</button>
+                            </form>
+                            <div>
+                                <div>Correct Answers</div>
+                                <div>
+                                    <span className="text-green-500">{question}</span> of 30
+                                </div>
+                            </div>
+                        </div>
                     )
                 }
             </>
