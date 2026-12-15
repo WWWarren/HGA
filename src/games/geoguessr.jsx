@@ -4,6 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { library } from '@fortawesome/fontawesome-svg-core'
 import { fas } from '@fortawesome/free-solid-svg-icons'
 import { Link } from "react-router";
+import { Image } from '@imagekit/react';
 
 import data from '../data/geoguessr.json';
 
@@ -54,17 +55,31 @@ function Geoguessr() {
                     question === 25 ? (
                         renderVictory()
                     ) : (
-                        <form onSubmit={checkAnswer}>
-                            <img src="https://placehold.co/600x400" alt={data[question].answer} className="text-sm my-8 w-full rounded-lg" />
-                            <TextInput className="mt-4" name="answer" value={answerValue} onChange={(e) => setAnswerValue(e.target.value)} />
-                            <>
-                                {
-                                    answerCheck === 'wrong' &&
-                                    <div className="my-4 text-red-400 text-xl">Wrong Answer. Try Again.</div>
-                                }
-                            </>
-                            <button type="submit" className="rounded-lg block p-2 my-8 bg-olive-200 text-slate-900 mx-auto cursor-pointer">Submit Answer</button>
-                        </form>
+                        <>
+                            <form onSubmit={checkAnswer}>
+                                <Image
+                                    urlEndpoint="https://ik.imagekit.io/y9dys5l8o"
+                                    src={data[question].image}
+                                    alt={data[question].answer}
+                                    className="mt-8 rounded-lg w-full h-auto mx-auto"
+                                    responsive={false}
+                                />
+                                <TextInput className="mt-8" name="answer" value={answerValue} onChange={(e) => setAnswerValue(e.target.value)} />
+                                <>
+                                    {
+                                        answerCheck === 'wrong' &&
+                                        <div className="my-4 text-red-400 text-xl">Wrong Answer. Try Again.</div>
+                                    }
+                                </>
+                                <button type="submit" className="rounded-lg block p-2 my-8 bg-olive-200 text-slate-900 mx-auto cursor-pointer">Submit Answer</button>
+                            </form>
+                            <div>
+                                <div>Correct Answers</div>
+                                <div>
+                                    <span className="text-green-500">{question}</span> of 30
+                                </div>
+                            </div>
+                        </>
                     )
                 }
             </>
