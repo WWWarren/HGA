@@ -14,7 +14,9 @@
 }
 .complete {
   background: #0e9f6e !important;
-  border: 2px solid #fff
+  border: 2px solid #fff;
+  color: #fff;
+  font-weight: semibold
 }
 
 .strands-grid .a {

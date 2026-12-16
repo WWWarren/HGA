@@ -45,12 +45,15 @@ function Geoguessr() {
     }
     
     return (
-        <div className="max-w-5xl mx-auto px-4 text-center">
-            <Link to="/" className="mt-2 inline-block absolute left-2 top-0"><FontAwesomeIcon icon="fa-solid fa-house-chimney-window" /></Link>
-            <h2 className="text-2xl font-bold mb-2 mt-8">Geoguessr</h2>
-            <p className="mb-8">25 Locations from places we've visited, stayed at, lived in or briefly passed.</p>
-            <hr />
-            <>
+        <div>
+            <div className="bg-gradient-to-br from-blue-300 to-blue-500 text-slate-900 py-8">
+                <div className="max-w-5xl mx-auto px-4 text-center">
+                    <Link to="/" className="mt-2 inline-block absolute left-2 top-0 text-xs">Return Home<FontAwesomeIcon icon="fa-solid fa-angle-right" /></Link>
+                    <h2 className="text-2xl font-bold mb-2">Geoguessr</h2>
+                    <p>25 Locations from places we've visited, stayed at, lived in or briefly passed.</p>
+                </div>
+            </div>
+            <div className="max-w-5xl mx-auto px-4 text-center">
                 {
                     question === 25 ? (
                         renderVictory()
@@ -64,14 +67,14 @@ function Geoguessr() {
                                     className="mt-8 rounded-lg w-full h-auto mx-auto"
                                     responsive={false}
                                 />
-                                <TextInput className="mt-8" name="answer" value={answerValue} onChange={(e) => setAnswerValue(e.target.value)} />
+                                <TextInput className="mt-8 mb-4" name="answer" value={answerValue} onChange={(e) => setAnswerValue(e.target.value)} />
                                 <>
                                     {
                                         answerCheck === 'wrong' &&
-                                        <div className="my-4 text-red-400 text-xl">Wrong Answer. Try Again.</div>
+                                        <div className="my-2 text-red-400 text-xl animate-fade animate-once">Wrong Answer. Try Again.</div>
                                     }
                                 </>
-                                <button type="submit" className="rounded-lg block p-2 my-8 bg-olive-200 text-slate-900 mx-auto cursor-pointer">Submit Answer</button>
+                                    <button type="submit" className="cursor-pointer text-sm font-semibold my-4 py-1.5 px-10 rounded-lg border-1 mx-auto bg-blue-400 dark:text-slate-900 border-mauve-400">Submit Answer</button>
                             </form>
                             <div>
                                 <div>Correct Answers</div>
@@ -82,7 +85,7 @@ function Geoguessr() {
                         </>
                     )
                 }
-            </>
+            </div>
         </div>
     )
 };

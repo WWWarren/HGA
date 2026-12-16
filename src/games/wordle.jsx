@@ -1,4 +1,5 @@
 import { useRef, useState, useEffect } from "react";
+import { TextInput } from "flowbite-react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { library } from '@fortawesome/fontawesome-svg-core'
 import { fas } from '@fortawesome/free-solid-svg-icons'
@@ -25,9 +26,9 @@ function Wordle() {
         if (e.key.length === 1) {
             const nextGuess = guess + e.key;
             const removeSpaces = nextGuess.replace(/\s+/g, '');
-
+            
             if (removeSpaces.length === 17) {
-                checkGuess(removeSpaces);
+                checkGuess(removeSpaces, nextGuess);
             } else {
                 setGuess(nextGuess);
             }
@@ -36,7 +37,7 @@ function Wordle() {
         }
     }
 
-    function checkGuess(g) {
+    function checkGuess(g, w) {
         let arr = [];
         let answer = data[0].values;
         answer = answer.toLowerCase();
@@ -58,7 +59,6 @@ function Wordle() {
         g.split('').forEach((n, i) => {
             answer.split('').some((a, k) => {
                 if (n === a && i === k) {
-                    console.log(n,a,i,k);
                     return arr = [...arr, 'correct']
                 }
             })
@@ -70,8 +70,8 @@ function Wordle() {
         if (correctOrder === 17) {
             SetSuccess(true);
         } else {
-            setList([...list, {correctOrder, correctLetter: correctLetter - correctOrder, incorrect: 17 - correctLetter}]);
             setGuess('')
+            setList([{guess: w, correctOrder, correctLetter: correctLetter - correctOrder, incorrect: 17 - correctLetter}, ...list]);
         }
     }
 
@@ -89,34 +89,44 @@ function Wordle() {
     }
 
     return (
-        <div className="max-w-5xl mx-auto px-4 text-center">
-            <Link to="/" className="mt-2 inline-block absolute left-2 top-0"><FontAwesomeIcon icon="fa-solid fa-house-chimney-window" /></Link>
-            <h2 className="text-2xl font-bold mb-2 mt-8">Wordle</h2>
-            <p className="mb-4">Guess the phrase below.<br />The length is 17 letters.<br />You have unlimited guesses.</p>
-            <p className="mb-8"><span className="text-green-500">Green</span> - correct letter and location.<br /><span className="text-amber-400">Yellow</span> - correct letter but incorrect location.</p>
-            <hr />
-            <div ref={guessDiv} tabIndex="0" onKeyDown={guessPhrase} className="block h-[60px] w-full max-w-1xl p-4 mt-8 bg-slate-100 text-slate-900 text-xl rounded-md">{guess}</div>
-            {
-                list.map((l, i) => (
-                    <div key={i} className="flex gap-4 mt-4">
-                        {
-                            Array.from({ length: l.correctOrder }).map((_, i) => (
-                                <div key={i} className="inline-block w-[40px] h-[40px] bg-green-500 rounded-md"></div>
-                            ))
-                        }
-                        {
-                            Array.from({ length: l.correctLetter }).map((_, i) => (
-                                <div key={i} className="inline-block w-[40px] h-[40px] bg-amber-400 rounded-md"></div>
-                            ))
-                        }
-                        {
-                            Array.from({ length: l.incorrect }).map((_, i) => (
-                                <div key={i} className="inline-block w-[40px] h-[40px] bg-red-400 rounded-md"></div>
-                            ))
-                        }
-                    </div>
-                ))
-            }
+        <div>
+            <div className="bg-gradient-to-br from-yellow-300 to-yellow-500 text-slate-900 py-8">
+                <div className="max-w-5xl mx-auto px-4 text-center">
+                    <Link to="/" className="mt-2 inline-block absolute left-2 top-0 text-xs">Return Home<FontAwesomeIcon icon="fa-solid fa-angle-right" /></Link>
+                    <h2 className="text-2xl font-bold mb-2">Wordle</h2>
+                    <p className="mb-4">Guess the phrase below.<br />The length is 17 letters.<br />You have unlimited guesses.</p>
+                    <p className="mb-2"><span className="text-green-500 inline-block bg-green-500 border border-mauve-400 rounded-lg">Green</span> - correct letter and location.</p>
+                    <p><span className="text-amber-400 inline-block bg-amber-400 border border-mauve-400 rounded-lg">Yellow</span> - correct letter but incorrect location.</p>
+                </div>
+            </div>
+            <div className="max-w-5xl mx-auto px-4 text-center">
+                <TextInput type="text" value={guess} ref={guessDiv} tabIndex="0" onKeyDown={guessPhrase} className="mt-8" color="gray" />
+                {
+                    list.slice(0, 4).map((l, i) => (
+                        <div key={`${i}-${list.length}`} className={`mt-8 ${i === 0 ? 'animate-fade animate-once animate-delay-[10ms]' : ''}
+                        `}>
+                            <div>{l.guess}</div>
+                            <div className="flex gap-4 mt-4">
+                                {
+                                    Array.from({ length: l.correctOrder }).map((_, i) => (
+                                        <div key={i} className="inline-block w-[40px] h-[40px] bg-green-500 rounded-md"></div>
+                                    ))
+                                }
+                                {
+                                    Array.from({ length: l.correctLetter }).map((_, i) => (
+                                        <div key={i} className="inline-block w-[40px] h-[40px] bg-amber-400 rounded-md"></div>
+                                    ))
+                                }
+                                {
+                                    Array.from({ length: l.incorrect }).map((_, i) => (
+                                        <div key={i} className="inline-block w-[40px] h-[40px] bg-red-400 rounded-md"></div>
+                                    ))
+                                }
+                            </div>
+                        </div>
+                    ))
+                }
+            </div>
             <>
                 {
                     success && (
