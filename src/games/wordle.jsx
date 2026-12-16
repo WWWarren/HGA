@@ -27,7 +27,7 @@ function Wordle() {
         const removeSpaces = nextGuess.replace(/\s+/g, '');
         
         if (removeSpaces.length === 17) {
-            checkGuess(removeSpaces, nextGuess);
+            checkGuess(removeSpaces.toLowerCase(), nextGuess);
         } else {
             setGuess(nextGuess);
         }
