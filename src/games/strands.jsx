@@ -133,7 +133,7 @@ function Strands() {
             </>
             <hr />
             <div 
-                className="grid grid-cols-4 md:grid-cols-8 gap-3 my-8 py-4 strands-grid" 
+                className="grid grid-cols-4 md:grid-cols-4 gap-3 my-8 py-4 strands-grid" 
                 onPointerDown={handlePointerDown}
                 onPointerMove={handlePointerMove}
                 onPointerUp={handlePointerUp}

@@ -84,15 +84,15 @@ function Connections() {
     function renderSuccess() {
         return (
             <div>
-                <div className="mb-8 cursor-pointer p-2 border-green-500 border rounded-lg inline-block" onClick={() => setShowAnswers(!showAnswers)}>Show Answers {showAnswers ? <FontAwesomeIcon icon="fa-solid fa-angle-down" /> : <FontAwesomeIcon icon="fa-solid fa-angle-up" />}</div>
-                <div className={`${!showAnswers ? 'h-0 overflow-hidden opacity-0 invisible transition-all' : 'h-auto opacity-100 visible transition-all mb-8'}`}>
+                <div className="cursor-pointer p-2 mt-4 border-mauve-400 bg-olive-200 font-semibold border rounded-lg inline-block" onClick={() => setShowAnswers(!showAnswers)}>Show Answers {showAnswers ? <FontAwesomeIcon icon="fa-solid fa-angle-down" /> : <FontAwesomeIcon icon="fa-solid fa-angle-up" />}</div>
+                <div className={`${!showAnswers ? 'h-0 overflow-hidden opacity-0 invisible transition-all' : 'h-auto opacity-100 visible transition-all'}`}>
                     {
                         success.map((s, i) => {
                             const connections = s.values.map((v) => (
                                 <div key={v} className="">{v}</div>
                             ))
                             return (
-                                <div key={`${i}-${success}`} className={`bg-green-500 text-slate-900 p-2 rounded-lg mb-4
+                                <div key={`${i}-${success}`} className={`bg-olive-200 text-slate-900 border border-mauve-400 p-2 rounded-lg mt-4
                                     ${i === 0 ? 'animate-fade animate-once animate-delay-[10ms]' : ''}
                                 `}>
                                     <div className="title w-full font-bold">{s.name}</div>
@@ -122,39 +122,44 @@ function Connections() {
     }
 
     return (
-        <div className="max-w-5xl mx-auto px-4 text-center">
-            <Link to="/" className="mt-2 inline-block absolute left-2 top-0"><FontAwesomeIcon icon="fa-solid fa-house-chimney-window" /></Link>
-            <h2 className="text-2xl font-bold mb-2 mt-8">Connections</h2>
-            <p className="mb-8">Select 4 items that you think are connected.</p>
-            <>
-                {
-                    success.length > 0 && (
-                        renderSuccess()
-                    )
-                }
-            </>
-            <hr />
-            <div className="grid grid-cols-4 md:grid-cols-8 gap-3 my-8">
-                {
-                    values.map((v, i) => {
-                        // Check connection status
-                        const isActive = (guess.length > 0 && guess.filter(g => g === v));
-                        const isSuccess = (success.length > 0 && success.filter(s => {
-                            return s.values.filter(vv => vv === v).length > 0;
-                        }));
-                        const isWrong = (wrong.status === true && wrong.guesses.filter(w => w === v));
+        <div>
+            <div className="bg-gradient-to-br from-emerald-300 to-emerald-500 text-slate-900 py-8">
+                <div className="max-w-5xl mx-auto px-4 text-center">
+                    <Link to="/" className="mt-2 inline-block absolute left-2 top-0 text-xs">Return Home<FontAwesomeIcon icon="fa-solid fa-angle-right" /></Link>
+                    <h2 className="text-2xl font-bold mb-2">Connections</h2>
+                    <p>Select 4 items that you think are connected.</p>
+                    <>
+                        {
+                            success.length > 0 && (
+                                renderSuccess()
+                            )
+                        }
+                    </>
+                </div>
+            </div>
+            <div className="max-w-5xl mx-auto px-4 text-center">
+                <div className="grid grid-cols-4 md:grid-cols-8 gap-3 my-8">
+                    {
+                        values.map((v, i) => {
+                            // Check connection status
+                            const isActive = (guess.length > 0 && guess.filter(g => g === v));
+                            const isSuccess = (success.length > 0 && success.filter(s => {
+                                return s.values.filter(vv => vv === v).length > 0;
+                            }));
+                            const isWrong = (wrong.status === true && wrong.guesses.filter(w => w === v));
 
-                        return (
-                            <div 
-                                key={i} 
-                                onClick={(e) => setConnection(v, e)}
-                                className={`block px-1 h-20 border rounded-lg cursor-pointer bg-olive-200 text-slate-900 font-semibold hover:bg-gray-100 hover:shadow-md transition flex items-center justify-center ${isActive.length > 0 ? 'bg-amber-400!' : ''} ${isSuccess.length > 0 ? 'hidden' : ''}${isWrong.length > 0 ? 'bg-red-400' : ''}`}
-                            >
-                                {v}
-                            </div>
-                        )
-                    }) 
-                }
+                            return (
+                                <div 
+                                    key={i} 
+                                    onClick={(e) => setConnection(v, e)}
+                                    className={`block px-1 h-20 border border-mauve-400 rounded-lg cursor-pointer bg-olive-200 text-slate-900 font-semibold hover:bg-gray-100 hover:shadow-md transition flex items-center justify-center ${isActive.length > 0 ? 'bg-amber-400!' : ''} ${isSuccess.length > 0 ? 'hidden' : ''}${isWrong.length > 0 ? 'bg-red-400' : ''}`}
+                                >
+                                    {v}
+                                </div>
+                            )
+                        }) 
+                    }
+                </div>
             </div>
             <>
                 {
