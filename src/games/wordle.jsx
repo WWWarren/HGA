@@ -23,17 +23,13 @@ function Wordle() {
     }, []);
 
     function guessPhrase(e) {
-        if (e.key.length === 1) {
-            const nextGuess = guess + e.key;
-            const removeSpaces = nextGuess.replace(/\s+/g, '');
-            
-            if (removeSpaces.length === 17) {
-                checkGuess(removeSpaces, nextGuess);
-            } else {
-                setGuess(nextGuess);
-            }
-        } else if (e.key === 'Backspace') {
-            setGuess(guess.slice(0, -1));
+        const nextGuess = e.target.value;
+        const removeSpaces = nextGuess.replace(/\s+/g, '');
+        
+        if (removeSpaces.length === 17) {
+            checkGuess(removeSpaces, nextGuess);
+        } else {
+            setGuess(nextGuess);
         }
     }
 
@@ -100,7 +96,7 @@ function Wordle() {
                 </div>
             </div>
             <div className="max-w-5xl mx-auto px-4 text-center">
-                <TextInput type="text" value={guess} ref={guessDiv} tabIndex="0" onKeyDown={guessPhrase} className="mt-8" color="gray" />
+                <TextInput type="text" ref={guessDiv} tabIndex="0" value={guess} onChange={(e) => guessPhrase(e)} className="mt-8" color="gray" />
                 {
                     list.slice(0, 4).map((l, i) => (
                         <div key={`${i}-${list.length}`} className={`mt-8 ${i === 0 ? 'animate-fade animate-once animate-delay-[10ms]' : ''}
